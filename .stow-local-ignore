@@ -24,6 +24,7 @@ CVS
 LICENSE
 .*\.md$
 cspell.json
+^/assets
 ^/justfile
 
 internal

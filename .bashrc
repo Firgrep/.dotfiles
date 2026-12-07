@@ -233,3 +233,6 @@ ws_free() {
 
 # user binaries (e.g. devtunnel)
 export PATH="$HOME/bin:$PATH"
+
+# private tokens (e.g. UV_INDEX_*_PASSWORD); ~/.env is stowed from ~/.dotfiles/.env, gitignored
+if [ -f "$HOME/.env" ]; then set -a; . "$HOME/.env"; set +a; fi
