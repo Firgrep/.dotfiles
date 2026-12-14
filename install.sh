@@ -38,6 +38,7 @@ APT_PACKAGES=(
   python3
   scdoc              # alacritty man pages
   desktop-file-utils # alacritty desktop entry
+  git-delta          # diff renderer, used by diffnav (installs the `delta` binary)
   # plus libicuNN, resolved at runtime: marksman (Markdown LSP) is a .NET binary
   # that aborts (SIGABRT) on startup without an ICU package installed on the system
 )
@@ -296,6 +297,16 @@ install_go() {
   sudo chmod -R a+rX /usr/local/go
 }
 
+# diffnav (diff viewer with a file tree, gh-dash's diff pager), built with
+# `go install` into ~/go/bin. Renders each file through delta (apt phase).
+check_diffnav() {
+  found "$(latest_gh_tag dlvhdr/diffnav)" \
+    "$(go version -m "$HOME/go/bin/diffnav" 2>/dev/null | grep -Po '^\s+mod\s+\S+\s+v\K\S+' || true)"
+}
+install_diffnav() {
+  go install "github.com/dlvhdr/diffnav@v${WANT}"
+}
+
 # nvm (sourced by .bashrc). Re-running the installer updates an existing nvm.
 check_nvm() {
   found "$(latest_gh_tag nvm-sh/nvm)" "$(load_nvm && nvm --version 2>/dev/null || true)"
@@ -455,6 +466,19 @@ install_gh() {
   sudo apt-get install -y gh
 }
 
+# gh-dash, as a gh extension. Config lives in .config/gh-dash (linked by `just stow`).
+check_gh_dash() {
+  found "$(latest_gh_tag dlvhdr/gh-dash)" \
+    "$(gh extension list 2>/dev/null | grep -Po 'dlvhdr/gh-dash\s+v\K\S+' || true)"
+}
+install_gh_dash() {
+  if [[ $ACTION == install ]]; then
+    gh extension install dlvhdr/gh-dash
+  else
+    gh extension upgrade gh-dash
+  fi
+}
+
 # Google Chrome from Google's .deb. The package's postinst adds Google's apt
 # repo, so later updates come via apt upgrade. Skipped when already present.
 check_chrome() {
@@ -485,7 +509,7 @@ install_tpm() {
   "$TPM_DIR/bin/install_plugins"
 }
 
-PHASES=(apt fd_link nvim lazygit fzf rust alacritty binstall just atuin zoxide go nvm node pnpm uv python kubectl font docker gh chrome lazydocker tpm)
+PHASES=(apt fd_link nvim lazygit fzf rust alacritty binstall just atuin zoxide go diffnav nvm node pnpm uv python kubectl font docker gh gh_dash chrome lazydocker tpm)
 
 CHECK=0 FORCE=0 NO_UPGRADE=0 ONLY=""
 while [[ $# -gt 0 ]]; do

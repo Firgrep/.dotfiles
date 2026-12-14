@@ -45,3 +45,7 @@ Status line mod in `.claude/mods/usage-gauge/`. It shows:
 - context size, e.g. `ctx 84k/1M (8%)`
 
 Needs a Nerd Font for the icons.
+
+### `gh dash` + `diffnav` PR diffs
+
+`gh dash` (config in `.config/gh-dash/`) uses `diffnav` as its diff pager (`pager.diff`), so `d` on a PR opens a file-tree diff viewer. diffnav renders each file with `delta` (apt `git-delta`). All three are installed by `install.sh`.
