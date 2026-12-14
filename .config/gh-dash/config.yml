@@ -91,7 +91,14 @@ defaults:
             linkedPrs:
                 width: 3
     refetchIntervalMinutes: 30
-keybindings: {}
+keybindings:
+    prs:
+        - key: O
+          name: open in octo.nvim
+          command: nvim -c "Octo {{.PrNumber}} {{.RepoName}}"
+        - key: R
+          name: start review in octo.nvim
+          command: nvim -c "OctoReview {{.PrNumber}} {{.RepoName}}"
 repoPaths: {}
 theme:
     ui:
