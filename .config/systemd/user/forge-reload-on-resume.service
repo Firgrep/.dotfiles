@@ -1,4 +1,6 @@
 [Unit]
+# only run on machines that have Forge installed
+ConditionPathExists=%h/.local/share/gnome-shell/extensions/forge@jmmaranan.com
 Description=Reload Forge GNOME extension after resume from suspend
 
 [Service]
