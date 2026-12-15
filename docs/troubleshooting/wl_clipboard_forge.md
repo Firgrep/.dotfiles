@@ -40,6 +40,27 @@ time wl-paste --list-types                      # should return in milliseconds
 journalctl --user -b | grep -c stack_position   # should stop growing
 ```
 
+## Second cause: lid close / suspend (2026-12-15)
+
+The float rule alone wasn't enough. After resume from suspend, Forge's window tree has
+null rects, and `trackWindow` (auto-split) throws `TypeError: rect is null` *before* the
+float overrides are checked. The wl-clipboard helper window then gets mishandled again.
+
+Check: `journalctl --user -b | grep 'rect is null'` (timestamps line up with resume / DING restarts).
+
+Fix: a user service that reloads Forge after every resume.
+
+- `scripts/forge-reload-on-resume.sh` listens for logind `PrepareForSleep(false)` and runs
+  `gnome-extensions disable/enable forge@jmmaranan.com`.
+- `.config/systemd/user/forge-reload-on-resume.service` runs it (symlinked into
+  `~/.config/systemd/user/` by stow; enable with
+  `systemctl --user enable --now forge-reload-on-resume.service`).
+
+Manual workaround: `gnome-extensions disable forge@jmmaranan.com && gnome-extensions enable forge@jmmaranan.com`
+
+Alternative not used: `gsettings set org.gnome.shell.extensions.forge auto-split-enabled false`
+(avoids the crashing path but changes tiling behaviour).
+
 ## If it comes back
 
 A rising `stack_position` count means Forge is handling the helper window again,

@@ -1,0 +1,10 @@
+[Unit]
+Description=Reload Forge GNOME extension after resume from suspend
+
+[Service]
+ExecStart=%h/.dotfiles/scripts/forge-reload-on-resume.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
