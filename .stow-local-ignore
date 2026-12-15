@@ -28,3 +28,5 @@ cspell.json
 ^/justfile
 
 internal
+
+^/docs
