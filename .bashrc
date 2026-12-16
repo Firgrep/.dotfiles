@@ -44,7 +44,7 @@ alias kprod="kubectl --context=happi-aks-prod"
 alias kns='kubectl config set-context --current --namespace '
 
 export CLAUDE_CODE_PLUGIN_DIRS="$HOME/.claude/mods/usage-gauge:$HOME/.claude/mods/read-aloud"
-alias claude='claude --permission-mode auto'
+alias claude='env -u WAYLAND_DISPLAY claude --permission-mode auto'
 alias opus="claude --model opus"
 alias sonnet="claude --model sonnet"
 alias fable="claude --model fable"
