@@ -236,3 +236,6 @@ export PATH="$HOME/bin:$PATH"
 
 # private tokens (e.g. UV_INDEX_*_PASSWORD); ~/.env is stowed from ~/.dotfiles/.env, gitignored
 if [ -f "$HOME/.env" ]; then set -a; . "$HOME/.env"; set +a; fi
+
+# gh-dash: merge machine-local config (e.g. repoPaths) over the global one
+[[ -f ~/.config/gh-dash-local.yml ]] && export GH_DASH_CONFIG=~/.config/gh-dash-local.yml
